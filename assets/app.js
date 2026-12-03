@@ -6,14 +6,14 @@
 
   /* ---------------- Data ---------------- */
   var PRODUCTS = {
-    standard: { id: 'standard', name: '바이오포톤 스탠다드 패키지', short: '스탠다드 패키지', price: 3900000, thumb: 'assets/detail-panel.jpg' },
-    premium:  { id: 'premium',  name: '바이오포톤 프리미엄 풀세트', short: '프리미엄 풀세트',  price: 5400000, thumb: 'assets/detail-panel.jpg' }
+    buy:    { id: 'buy',    name: '바이오포톤 본체', short: '본체 구매', price: 14000000, vat: true,  thumb: 'assets/detail-panel.jpg' },
+    rental: { id: 'rental', name: '바이오포톤 렌탈 상담', short: '렌탈 상담', price: 0, rental: true, thumb: 'assets/detail-panel.jpg' }
   };
   var MAX_QTY = 5;
   var STORAGE_KEY = 'kaibio_cart_v1';
 
   var state = {
-    selected: 'standard',
+    selected: 'buy',
     qty: 1,
     cart: [],
     checkoutItems: [],
@@ -147,7 +147,7 @@
           '<div class="cart-thumb"><img src="' + p.thumb + '" alt=""></div>' +
           '<div class="cart-info">' +
             '<div class="name">' + p.name + '</div>' +
-            '<div class="opt">출시 전 예시 가격 · VAT 포함 예시</div>' +
+            '<div class="opt">부가세 별도 · 출시 전 데모</div>' +
             '<div class="bottom">' +
               '<div class="qty qty--sm">' +
                 '<button type="button" data-act="dec" aria-label="수량 줄이기">−</button>' +
@@ -195,18 +195,38 @@
   /* ---------------- Store configurator ---------------- */
   function updateStore() {
     var p = PRODUCTS[state.selected];
+    var isRental = !!p.rental;
     var total = p.price * state.qty;
-    $('#storePrice').textContent = p.price.toLocaleString('ko-KR');
-    $('#storeQtyTotal').textContent = KRW(total);
-    $('#sumGoods').textContent = KRW(total);
-    $('#sumGrand').textContent = KRW(total);
+    $('#storePrice').textContent = isRental ? '렌탈 금액 문의' : p.price.toLocaleString('ko-KR');
+    $('#storeUnit').hidden = isRental;
+    $('#storePriceNote').textContent = isRental ? '· 렌탈 금액 별도 안내' : '· 부가세 별도';
+    $('#storeQtyTotal').textContent = isRental ? '상담 시 안내' : KRW(total);
+    $('#sumGoods').textContent = isRental ? '상담 시 안내' : KRW(total);
+    $('#sumGrand').textContent = isRental ? '상담 시 안내' : KRW(total);
     $('#storeQty').value = state.qty;
-    mobilePrice.textContent = KRW(total);
+    mobilePrice.textContent = isRental ? '렌탈 상담' : KRW(total);
     $$('#store .option').forEach(function (el) {
       el.classList.toggle('selected', el.getAttribute('data-option') === state.selected);
       var input = $('input', el);
       if (input) input.checked = el.getAttribute('data-option') === state.selected;
     });
+  }
+
+  /* ---------------- Rental inquiry ---------------- */
+  function goRentalInquiry() {
+    var typeSel = $('#iqType');
+    if (typeSel) typeSel.value = '렌탈 상담';
+    var support = document.getElementById('support');
+    if (support) support.scrollIntoView({ behavior: 'smooth' });
+    setTimeout(function () {
+      var msg = $('#iqMessage');
+      if (msg && !msg.value.trim()) {
+        msg.value = '렌탈 금액과 약정 기간, 설치 조건을 상담받고 싶습니다.';
+      }
+      var nameEl = $('#iqName');
+      if (nameEl) nameEl.focus({ preventScroll: true });
+    }, 600);
+    showToast('렌탈 상담 문의로 이동합니다');
   }
 
   function selectOption(id) {
@@ -244,7 +264,7 @@
       var p = PRODUCTS[it.id];
       return '<div class="os-item">' +
         '<div class="thumb"><img src="' + p.thumb + '" alt=""></div>' +
-        '<div><div class="nm">' + p.short + '</div><div class="meta">' + it.qty + '대 · 예시 가격</div></div>' +
+        '<div><div class="nm">' + p.short + '</div><div class="meta">' + it.qty + '대 · 부가세 별도</div></div>' +
         '<div class="pr">' + KRW(p.price * it.qty) + '</div>' +
       '</div>';
     }).join('');
@@ -377,7 +397,7 @@
 
     $('#completeCard').innerHTML =
       '<div class="row"><span>주문 상품</span><b>' + itemText + '</b></div>' +
-      '<div class="row"><span>결제 금액</span><b>' + KRW(total) + ' <span style="color:var(--muted);font-weight:400">(예시)</span></b></div>' +
+      '<div class="row"><span>결제 금액</span><b>' + KRW(total) + ' <span style="color:var(--muted);font-weight:400">(부가세 별도)</span></b></div>' +
       '<div class="row"><span>결제수단</span><b>' + method + ' <span style="color:var(--muted);font-weight:400">(데모)</span></b></div>' +
       '<div class="row"><span>받는 사람</span><b>' + name + ' · ' + phone + '</b></div>' +
       '<div class="row"><span>배송지</span><b>' + [zip ? '(' + zip + ')' : '', addr1, addr2].filter(Boolean).join(' ') + '</b></div>' +
@@ -490,14 +510,23 @@
   // Add to cart
   $('#addToCart').addEventListener('click', function () {
     var p = PRODUCTS[state.selected];
+    if (p.rental) { goRentalInquiry(); return; }
     addToCart(state.selected, state.qty);
     showToast(p.short + ' ' + state.qty + '대를 담았습니다');
     setTimeout(openCart, 320);
   });
 
   // Buy now
-  $('#buyNow').addEventListener('click', function () { openCheckout(false); });
-  $('#mobileBuyBtn').addEventListener('click', function () { openCheckout(false); });
+  $('#buyNow').addEventListener('click', function () {
+    if (PRODUCTS[state.selected].rental) { goRentalInquiry(); return; }
+    openCheckout(false);
+  });
+  $('#mobileBuyBtn').addEventListener('click', function () {
+    if (PRODUCTS[state.selected].rental) { goRentalInquiry(); return; }
+    openCheckout(false);
+  });
+  var rentalBtn = $('#rentalInquiryBtn');
+  if (rentalBtn) rentalBtn.addEventListener('click', goRentalInquiry);
 
   // Header cart
   cartBtn.addEventListener('click', openCart);
