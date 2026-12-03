@@ -1,19 +1,21 @@
 /* =========================================================
-   K AI BIO — BIOPHOTON  |  UI interactions (demo)
+   K AI BIO — Wellness Capsule  |  UI interactions (demo)
    ========================================================= */
 (function () {
   'use strict';
 
   /* ---------------- Data ---------------- */
   var PRODUCTS = {
-    buy:    { id: 'buy',    name: '바이오포톤 본체', short: '본체 구매', price: 14000000, vat: true,  thumb: 'assets/detail-panel.jpg' },
-    rental: { id: 'rental', name: '바이오포톤 렌탈 상담', short: '렌탈 상담', price: 0, rental: true, thumb: 'assets/detail-panel.jpg' }
+    standard: { id: 'standard', name: 'Wellness Capsule 스탠다드', short: '스탠다드', price: 13000000, vat: true, thumb: 'assets/detail-panel.jpg' },
+    premium:  { id: 'premium',  name: 'Wellness Capsule 프리미엄 EMS 패키지', short: '프리미엄 EMS 패키지', price: 15000000, vat: true, thumb: 'assets/detail-panel.jpg' },
+    rental:   { id: 'rental',   name: 'Wellness Capsule 렌탈 상담', short: '렌탈 상담', price: 0, rental: true, thumb: 'assets/detail-panel.jpg' }
   };
+  var LEGACY_IDS = { buy: 'standard' };
   var MAX_QTY = 5;
   var STORAGE_KEY = 'kaibio_cart_v1';
 
   var state = {
-    selected: 'buy',
+    selected: 'standard',
     qty: 1,
     cart: [],
     checkoutItems: [],
@@ -47,6 +49,7 @@
   var toastText = $('#toastText');
   var mobileBuy = $('#mobileBuy');
   var mobilePrice = $('#mobilePrice');
+  var mobileLabel = $('#mobileLabel');
 
   /* ---------------- Helpers ---------------- */
   var toastTimer;
@@ -101,11 +104,12 @@
       if (!raw) return;
       var data = JSON.parse(raw);
       if (!Array.isArray(data)) return;
-      state.cart = data.filter(function (it) {
-        return it && PRODUCTS[it.id] && Number(it.qty) > 0;
-      }).map(function (it) {
-        return { id: it.id, qty: clamp(parseInt(it.qty, 10) || 1, 1, MAX_QTY) };
-      });
+      state.cart = data.map(function (it) {
+        if (!it) return null;
+        var id = LEGACY_IDS[it.id] || it.id;
+        if (!PRODUCTS[id] || !(Number(it.qty) > 0)) return null;
+        return { id: id, qty: clamp(parseInt(it.qty, 10) || 1, 1, MAX_QTY) };
+      }).filter(Boolean);
     } catch (e) { state.cart = []; }
   }
 
@@ -205,6 +209,7 @@
     $('#sumGrand').textContent = isRental ? '상담 시 안내' : KRW(total);
     $('#storeQty').value = state.qty;
     mobilePrice.textContent = isRental ? '렌탈 상담' : KRW(total);
+    if (mobileLabel) mobileLabel.textContent = (isRental ? 'Wellness Capsule · 렌탈' : 'Wellness Capsule · ' + p.short) + ' (VAT 별도)';
     $$('#store .option').forEach(function (el) {
       el.classList.toggle('selected', el.getAttribute('data-option') === state.selected);
       var input = $('input', el);
