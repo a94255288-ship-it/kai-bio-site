@@ -10,10 +10,10 @@
     premium:  { id: 'premium',  name: 'Wellness Capsule 프리미엄 EMS 패키지', short: '프리미엄 EMS 패키지', price: 15000000 }
   };
   var MODES = {
-    buy:    { id: 'buy',    name: '일반구매', short: '일반구매' },
+    buy:    { id: 'buy',    name: '사전 예약 특가', short: '사전 예약 특가' },
     rental: { id: 'rental', name: '렌탈',     short: '렌탈' }
   };
-  var DISCOUNT_RATE = 0.2;   // 일반구매 20% 할인
+  var DISCOUNT_RATE = 0.2;   // 사전 예약 특가 20% 할인
   var RENTAL_MONTHS = 36;    // 렌탈 36개월 분할
   var MAX_QTY = 5;
   var STORAGE_KEY = 'kaibio_cart_v2';
@@ -184,7 +184,7 @@
           '<div class="cart-thumb"><img src="' + THUMB + '" alt=""></div>' +
           '<div class="cart-info">' +
             '<div class="name">' + p.name + '</div>' +
-            '<div class="opt">' + (isRental ? '렌탈 · 36개월 분할' : '일반구매 · 20% 할인') + ' · 부가세 별도 · 출시 전 데모</div>' +
+            '<div class="opt">' + (isRental ? '렌탈 · 36개월 분할' : '사전 예약 특가 20% 할인') + ' · 부가세 별도 · 출시 전 데모</div>' +
             '<div class="bottom">' +
               '<div class="qty qty--sm">' +
                 '<button type="button" data-act="dec" aria-label="수량 줄이기">−</button>' +
@@ -245,7 +245,7 @@
       : '· 부가세 별도';
     $('#storePriceSub').textContent = isRental
       ? p.short + ' 렌탈 · 36개월 분할 (월 ' + KRW(total) + ' × 36개월)'
-      : p.short + ' 일반구매 · 정가 ' + KRW(listTotal) + '에서 20% 할인 (-' + KRW(listTotal - total) + ')';
+      : p.short + ' 사전 예약 특가 · 정가 ' + KRW(listTotal) + '에서 20% 할인 (-' + KRW(listTotal - total) + ')';
 
     // step option prices
     $('#buyWas').textContent = KRW(p.price);
@@ -268,7 +268,7 @@
 
     // mobile bar
     mobilePrice.textContent = isRental ? '월 ' + KRW(total) : KRW(total);
-    if (mobileLabel) mobileLabel.textContent = p.short + ' · ' + (isRental ? '렌탈 36개월' : '일반구매 (20% 할인)') + ' · VAT 별도';
+    if (mobileLabel) mobileLabel.textContent = p.short + ' · ' + (isRental ? '렌탈 36개월' : '사전 예약 특가 20% 할인') + ' · VAT 별도';
 
     // selected states
     $$('#pkgList .option').forEach(function (el) {
@@ -343,7 +343,7 @@
       var p = PACKAGES[it.pkg];
       var isRental = it.mode === 'rental';
       var amt = isRental ? '월 ' + KRW(rentMonthly(it.pkg) * it.qty) : KRW(buyPrice(it.pkg) * it.qty);
-      var meta = it.qty + '대 · ' + (isRental ? '렌탈 36개월 · 월 납입' : '일반구매 20% 할인') + ' · 부가세 별도';
+      var meta = it.qty + '대 · ' + (isRental ? '렌탈 36개월 · 월 납입' : '사전 예약 특가 20% 할인') + ' · 부가세 별도';
       return '<div class="os-item">' +
         '<div class="thumb"><img src="' + THUMB + '" alt=""></div>' +
         '<div><div class="nm">' + p.short + '</div><div class="meta">' + meta + '</div></div>' +
@@ -483,7 +483,7 @@
     if (rentAmt) payParts.push('월 ' + KRW(rentAmt) + ' × 36개월');
     var payText = payParts.length ? payParts.join(' + ') : '0원';
     var itemText = state.checkoutItems.map(function (it) {
-      return PACKAGES[it.pkg].short + ' ' + it.qty + '대 ' + (it.mode === 'rental' ? '(렌탈 36개월)' : '(일반구매 20% 할인)');
+      return PACKAGES[it.pkg].short + ' ' + it.qty + '대 ' + (it.mode === 'rental' ? '(렌탈 36개월)' : '(사전 예약 특가 20% 할인)');
     }).join(', ');
 
     $('#completeCard').innerHTML =
@@ -611,7 +611,7 @@
   $('#addToCart').addEventListener('click', function () {
     var p = PACKAGES[state.pkg];
     addToCart(state.pkg, state.mode, state.qty);
-    showToast(p.short + ' ' + (state.mode === 'rental' ? '렌탈 36개월 ' : '일반구매 ') + state.qty + '대를 담았습니다');
+    showToast(p.short + ' ' + (state.mode === 'rental' ? '렌탈 36개월 ' : '사전 예약 특가 ') + state.qty + '대를 담았습니다');
     setTimeout(openCart, 320);
   });
 
