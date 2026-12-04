@@ -17,7 +17,7 @@
   var RENTAL_MONTHS = 36;    // 렌탈 36개월 분할
   var MAX_QTY = 5;
   var STORAGE_KEY = 'kaibio_cart_v2';
-  var THUMB = 'assets/detail-panel.jpg';
+  var THUMB = 'assets/detail-panel.jpg?v=20261204b';
 
   var state = {
     pkg: 'standard',
