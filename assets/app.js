@@ -238,11 +238,13 @@
     $('#priceFlag').classList.toggle('is-rental', isRental);
     $('#storePrice').textContent = (isRental ? '월 ' : '') + unit.toLocaleString('ko-KR');
     $('#storeUnit').hidden = false;
-    $('#storeWas').hidden = false;
+    $('#storeWas').hidden = isRental;
     $('#storeWas').textContent = KRW(listTotal);
-    $('#storePriceNote').textContent = isRental ? '· 36개월 · 부가세 별도' : '· 부가세 별도';
+    $('#storePriceNote').textContent = isRental
+      ? '· 정가 ' + KRW(listTotal) + ' · 36개월 · 부가세 별도'
+      : '· 부가세 별도';
     $('#storePriceSub').textContent = isRental
-      ? p.short + ' 렌탈 · 정가 ' + KRW(listTotal) + ' 기준 36개월 분할 (월 ' + KRW(total) + ' × 36개월)'
+      ? p.short + ' 렌탈 · 36개월 분할 (월 ' + KRW(total) + ' × 36개월)'
       : p.short + ' 일반구매 · 정가 ' + KRW(listTotal) + '에서 20% 할인 (-' + KRW(listTotal - total) + ')';
 
     // step option prices
