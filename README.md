@@ -11,8 +11,8 @@ kai-bio-site/
 ├─ assets/
 │  ├─ styles.css         디자인/반응형 스타일
 │  ├─ app.js             장바구니 · 주문/결제 데모 동작
-│  ├─ hero-pod.jpg       대표 이미지 (상단 뚜껑 LCD 탑재 · 거실 컨셉)
-│  ├─ store-pod.jpg      스토어 이미지 (대표 이미지를 5:3으로 크롭)
+│  ├─ hero-pod.jpg       대표 화보 (펄 아이보리·샴페인 골드 캡슐 + 여성 모델 · 거실 컨셉)
+│  ├─ store-pod.jpg      스토어 이미지 (펄 아이보리·샴페인 골드 캡슐 단독 · 중간 곡선 LED·바닥 LED 점등)
 │  ├─ tech-light.jpg     근적외선·적외선 광원 컨셉 이미지
 │  ├─ detail-panel.jpg   제품 디테일 이미지 (상단 뚜껑 일체형 LCD 터치 모니터 클로즈업)
 │  └─ source/            위 이미지의 원본 PNG (인쇄·브로셔용)
