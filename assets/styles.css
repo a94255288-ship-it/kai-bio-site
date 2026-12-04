@@ -240,11 +240,11 @@ h2.section-title{
   border:1px solid rgba(180,145,79,.28);pointer-events:none;
 }
 .hero-frame img{
-  width:100%;height:auto;aspect-ratio:4/4.9;object-fit:cover;object-position:50% 56%;
+  width:100%;height:auto;aspect-ratio:4/4.9;object-fit:cover;object-position:14% 50%;
   border-radius:272px 272px 22px 22px;
 }
 .hero-tag{
-  position:absolute;left:-18px;bottom:34px;
+  position:absolute;right:-18px;bottom:34px;
   background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
   border:1px solid var(--line);border-radius:14px;padding:13px 18px;
   box-shadow:var(--shadow-md);display:flex;align-items:center;gap:12px;
@@ -760,7 +760,7 @@ body.locked .mobile-buy{transform:translateY(110%)}
   .hero-sub{font-size:15px;max-width:none}
   .hero-cta{gap:10px}
   .hero-cta .btn{height:50px;padding:0 20px;font-size:14px}
-  .hero-tag{left:12px;bottom:18px;padding:10px 14px}
+  .hero-tag{right:12px;bottom:18px;padding:10px 14px}
   .hero-frame img{aspect-ratio:4/4.35}
 }
 
@@ -785,7 +785,7 @@ body.locked .mobile-buy{transform:translateY(110%)}
   .hero-cta .btn{flex:1 1 100%;height:52px}
   .hero-meta{gap:10px 20px;margin-top:28px;padding-top:22px}
   .hero-meta b{font-size:17px}
-  .hero-tag{left:50%;transform:translateX(-50%);bottom:18px;padding:10px 16px;white-space:nowrap}
+  .hero-tag{left:auto;right:10px;bottom:18px;padding:10px 16px;white-space:nowrap}
   .visual-label{margin:0 4px 10px}
   .visual-label .serif{font-size:19px}
   .visual-label em{display:none}
